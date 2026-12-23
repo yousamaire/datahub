@@ -1,0 +1,87 @@
+name: Run Quarry Python Scraper
+
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: 'Business search query (e.g. "real estate in Texas")'
+        required: true
+        type: string
+      max_leads:
+        description: "Maximum unique businesses to save"
+        required: false
+        default: "500"
+        type: string
+      require_social:
+        description: "Only keep businesses with at least 1 social profile"
+        required: false
+        default: true
+        type: boolean
+      require_contact:
+        description: "Only keep businesses with phone or email"
+        required: false
+        default: false
+        type: boolean
+      user:
+        description: "Username who ran the search"
+        required: false
+        default: "unknown"
+        type: string
+      job_id:
+        description: "Portal job id for live progress reporting"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Verify ingest configuration
+        run: |
+          if [ -z "${{ secrets.PORTAL_API_URL }}" ] || [ -z "${{ secrets.INGEST_SECRET }}" ];
+          then
+            echo "::error::PORTAL_API_URL and INGEST_SECRET repo secrets must be configured."
+            echo "Set them in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Run Quarry scraper
+        env:
+          PORTAL_API_URL: ${{ secrets.PORTAL_API_URL }}
+          INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+        run: |
+          FLAGS="--max-leads ${{ inputs.max_leads }} --out scraped_batch.json"
+          if [ "${{ inputs.require_social }}" != "true" ]; then
+            FLAGS="$FLAGS --no-social-filter"
+          fi
+          if [ "${{ inputs.require_contact }}" = "true" ]; then
+            FLAGS="$FLAGS --require-contact"
+          fi
+          JOB_FLAG=""
+          if [ -n "${{ inputs.job_id }}" ]; then
+            JOB_FLAG="--job-id ${{ inputs.job_id }}"
+          fi
+          python backend/scraper.py "${{ inputs.query }}" $FLAGS $JOB_FLAG --user "${{ inputs.user }}"
+
+      - name: Send results to portal database
+        run: |
+          curl -fsS -X POST "${{ secrets.PORTAL_API_URL }}/api/ingest" \
+            -H "Content-Type: application/json" \
+            -H "X-Ingest-Secret: ${{ secrets.INGEST_SECRET }}" \
+            --data-binary @scraped_batch.json

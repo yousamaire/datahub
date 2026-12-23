@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "home-services",
+      "name": "Home Services & Trades",
+      "niches": [
+        { "name": "Roofing Contractors", "naics": "238160", "keywords": ["roofing", "roof repair", "roofing & restoration", "roofing co", "exterior pros", "roof contractors"] },
+        { "name": "Plumbing & HVAC Contractors", "naics": "238220", "keywords": ["plumbing", "plumber", "drain cleaning", "hvac", "heating & cooling", "air conditioning", "mechanical services"] },
+        { "name": "Electrical Contractors", "naics": "238210", "keywords": ["electrician", "electrical services", "electrical contractor", "power solutions", "ev charger installation"] },
+        { "name": "Cleaning & Janitorial Services", "naics": "561720", "keywords": ["cleaning services", "house cleaning", "maid service", "janitorial", "commercial cleaning", "move-in move-out cleaning"] },
+        { "name": "Landscaping & Lawn Care", "naics": "561730", "keywords": ["landscaping", "lawn care", "tree service", "tree trimming", "hardscaping", "lawn & garden", "outdoor living"] },
+        { "name": "Pest Control & Exterminators", "naics": "561710", "keywords": ["pest control", "exterminator", "termite control", "rodent removal", "wildlife removal", "pest management"] },
+        { "name": "Painting Contractors", "naics": "238320", "keywords": ["painting", "painters", "house painting", "interior painting", "commercial painting", "coatings & finishes"] },
+        { "name": "General Contractors & Remodeling", "naics": "236118", "keywords": ["general contractor", "remodeling", "home remodeling", "construction", "builders", "home improvement", "kitchen remodeling", "bathroom remodeling"] },
+        { "name": "Flooring & Tile Contractors", "naics": "238330", "keywords": ["flooring", "floor installer", "hardwood flooring", "tile contractor", "carpet installation", "epoxy flooring"] },
+        { "name": "Solar & Insulation Contractors", "naics": "238310", "keywords": ["solar installation", "solar panels", "solar energy", "insulation", "spray foam insulation", "attic insulation"] },
+        { "name": "Locksmiths & Security Systems", "naics": "561622", "keywords": ["locksmith", "locksmiths", "security systems", "cctv installation", "smart locks", "alarm systems"] },
+        { "name": "Junk Removal & Moving", "naics": "562111", "keywords": ["junk removal", "moving company", "movers", "hauling", "dumpster rental", "estate cleanout", "debris removal"] },
+        { "name": "Window, Siding & Garage Doors", "naics": "238170", "keywords": ["window replacement", "siding", "garage door repair", "window installation", "vinyl siding"] },
+        { "name": "Pool Services", "naics": "561790", "keywords": ["pool cleaning", "pool service", "pool maintenance", "pool repair", "pool resurfacing"] }
+      ]
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare & Senior Care",
+      "niches": [
+        { "name": "Home Health Care Services", "naics": "621610", "keywords": ["home health", "home health care", "visiting nurse", "home nursing", "clinical care", "home therapeutics", "skilled nursing"] },
+        { "name": "In-Home Senior Care", "naics": "624120", "keywords": ["senior care", "home care", "elderly care", "personal care", "caregivers", "senior helpers", "companion care", "dementia care", "home instead", "right at home", "visiting angels"] },
+        { "name": "Mental Health & Behavioral Clinics", "naics": "621330", "keywords": ["mental health", "behavioral health", "counseling center", "psychologist", "psychiatric", "therapy practice", "mental health clinic", "counseling services"] },
+        { "name": "Urgent Care & Clinics", "naics": "621493", "keywords": ["urgent care", "walk-in clinic", "medical clinic", "outpatient clinic", "immediate care", "health partners"] },
+        { "name": "Hospice & Palliative Care", "naics": "621610", "keywords": ["hospice", "hospice care", "palliative care", "palliative partners", "end of life care", "compassionate care"] },
+        { "name": "Medical Staffing & Recruiting", "naics": "561320", "keywords": ["medical staffing", "healthcare staffing", "nurse staffing", "travel nurses", "nurse registry", "healthcare recruiting", "allied staffing", "locum tenens"] },
+        { "name": "Assisted Living & Memory Care", "naics": "623312", "keywords": ["assisted living", "senior living", "memory care", "adult day care", "senior living community", "residential care"] },
+        { "name": "Physical Therapy & Rehab", "naics": "621340", "keywords": ["physical therapy", "rehab", "rehabilitation", "chiropractic", "sports medicine", "occupational therapy", "pain management", "athletic therapy"] },
+        { "name": "Dental Practices & Orthodontics", "naics": "621210", "keywords": ["dentist", "dental office", "orthodontist", "orthodontics", "oral surgeon", "dental clinic", "family dentistry", "cosmetic dentistry"] },
+        { "name": "Med Spas & Aesthetics", "naics": "621111", "keywords": ["med spa", "medical spa", "aesthetic clinic", "botox", "laser hair removal", "iv therapy", "skin care clinic", "dermatology"] },
+        { "name": "Optometry & Vision Care", "naics": "621320", "keywords": ["optometry", "eye care", "vision center", "optometrist", "lasik", "eye exam"] },
+        { "name": "Veterinary Clinics", "naics": "541940", "keywords": ["veterinarian", "vet clinic", "animal hospital", "pet clinic", "veterinary", "pet hospital", "animal care"] }
+      ]
+    },
+    {
+      "id": "coaching-consulting",
+      "name": "Coaching, Consulting & Courses",
+      "niches": [
+        { "name": "Executive & Leadership Coaching", "naics": "611430", "keywords": ["executive coaching", "leadership coaching", "executive coach", "leadership development", "management coaching"] },
+        { "name": "Business & Sales Coaching", "naics": "611430", "keywords": ["business coaching", "sales coaching", "business coach", "sales coach", "revenue coaching", "agency coaching"] },
+        { "name": "Career & Interview Coaching", "naics": "611430", "keywords": ["career coaching", "interview coaching", "resume coaching", "career consultant", "job coach", "linkedin coach"] },
+        { "name": "Health & Fitness Coaching", "naics": "611430", "keywords": ["fitness coach", "nutrition coach", "personal trainer", "wellness coach", "health coach", "online fitness coaching"] },
+        { "name": "Life & Mindset Coaching", "naics": "611430", "keywords": ["life coach", "life coaching", "mindset coach", "relationship coach", "personal development coach"] },
+        { "name": "Financial Coaching", "naics": "611430", "keywords": ["financial coach", "money coach", "wealth coaching", "financial mindset", "budget coaching"] },
+        { "name": "Management & Strategy Consulting", "naics": "541611", "keywords": ["management consulting", "strategy consulting", "business consulting", "management consultant", "strategy firm"] },
+        { "name": "Marketing & Growth Consulting", "naics": "541613", "keywords": ["marketing consulting", "growth consultant", "brand consulting", "marketing agency", "digital marketing", "seo consulting", "growth marketing"] },
+        { "name": "IT & Cybersecurity Consulting", "naics": "541512", "keywords": ["it consulting", "cybersecurity consulting", "cloud consulting", "software consulting", "it services", "managed services", "digital transformation"] },
+        { "name": "HR & Recruiting Consulting", "naics": "541612", "keywords": ["hr consulting", "recruiting agency", "staffing agency", "talent acquisition", "executive search", "hr services", "recruitment agency"] },
+        { "name": "Financial & Tax Consulting", "naics": "541219", "keywords": ["accounting firm", "cpa firm", "tax preparation", "bookkeeping", "fractional cfo", "tax services", "accounting services"] },
+        { "name": "Course Creators & Bootcamps", "naics": "611430", "keywords": ["online course", "course creator", "bootcamp", "cohort course", "digital course", "skool community", "paid community", "membership site", "info products"] }
+      ]
+    },
+    {
+      "id": "real-estate-finance",
+      "name": "Real Estate & Financial Services",
+      "niches": [
+        { "name": "Real Estate Brokerages", "naics": "531210", "keywords": ["real estate", "realtor", "real estate agency", "real estate broker", "realty", "real estate team", "commercial real estate"] },
+        { "name": "Property Management", "naics": "531311", "keywords": ["property management", "property manager", "apartment management", "hoa management", "rental management"] },
+        { "name": "Mortgage & Lending", "naics": "522310", "keywords": ["mortgage broker", "mortgage lender", "home loans", "loan officer", "mortgage company", "commercial lending"] },
+        { "name": "Insurance Agencies", "naics": "524210", "keywords": ["insurance agency", "insurance broker", "insurance services", "auto insurance", "life insurance", "commercial insurance"] },
+        { "name": "Law Firms", "naics": "541110", "keywords": ["law firm", "attorney", "law office", "legal services", "personal injury", "family law", "estate planning", "immigration lawyer"] },
+        { "name": "Wealth & Financial Advisors", "naics": "523930", "keywords": ["financial advisor", "wealth management", "financial planner", "investment advisor", "retirement planning", "fiduciary"] }
+      ]
+    },
+    {
+      "id": "automotive-logistics",
+      "name": "Automotive & Logistics",
+      "niches": [
+        { "name": "Auto Repair & Mechanics", "naics": "811111", "keywords": ["auto repair", "mechanic", "car repair", "auto shop", "transmission repair", "oil change", "auto service"] },
+        { "name": "Auto Body & Detailing", "naics": "811121", "keywords": ["auto body", "collision repair", "car detailing", "paintless dent repair", "ceramic coating", "mobile detailing", "car wash"] },
+        { "name": "Car Dealerships", "naics": "441110", "keywords": ["car dealer", "used cars", "auto dealership", "car sales", "pre-owned vehicles", "rv dealer", "motorcycle dealer"] },
+        { "name": "Towing & Roadside", "naics": "488410", "keywords": ["towing", "tow truck", "roadside assistance", "flatbed towing", "wrecker service"] },
+        { "name": "Trucking & Courier", "naics": "484110", "keywords": ["trucking company", "freight", "courier service", "delivery service", "hotshot trucking", "last mile delivery", "moving freight"] }
+      ]
+    },
+    {
+      "id": "food-hospitality",
+      "name": "Food, Hospitality & Personal Care",
+      "niches": [
+        { "name": "Restaurants & Cafes", "naics": "722511", "keywords": ["restaurant", "cafe", "coffee shop", "bakery", "food truck", "diner", "grill", "eatery", "bistro", "pizzeria"] },
+        { "name": "Catering & Venues", "naics": "722320", "keywords": ["catering", "event venue", "wedding venue", "banquet hall", "private chef", "event catering", "party rental"] },
+        { "name": "Salons & Personal Care", "naics": "812111", "keywords": ["hair salon", "barbershop", "nail salon", "beauty salon", "lash studio", "brow studio", "spa", "hair stylist"] },
+        { "name": "Gyms & Fitness", "naics": "713940", "keywords": ["gym", "fitness studio", "crossfit", "yoga studio", "pilates studio", "martial arts", "boxing gym", "personal training"] },
+        { "name": "Hotels & Rentals", "naics": "721110", "keywords": ["hotel", "motel", "bed and breakfast", "vacation rental", "boutique hotel", "inn", "short term rental"] }
+      ]
+    },
+    {
+      "id": "retail-local",
+      "name": "Retail & Local Shops",
+      "niches": [
+        { "name": "E-Commerce & DTC Brands", "naics": "454110", "keywords": ["online store", "ecommerce", "direct to consumer", "dtc brand", "online shop", "web store"] },
+        { "name": "Boutiques & Specialty Retail", "naics": "448120", "keywords": ["boutique", "clothing store", "florist", "jewelry store", "pet supply", "gift shop", "specialty store", "thrift store"] },
+        { "name": "Grocery & Convenience", "naics": "445110", "keywords": ["grocery store", "supermarket", "pharmacy", "convenience store", "health food store", "liquor store", "smoke shop"] }
+      ]
+    }
+  ]
+}

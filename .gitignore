@@ -1,0 +1,7 @@
+# Backend runtime data (contains password hashes & secrets — never commit)
+backend/data/
+__pycache__/
+*.pyc
+
+# PHP API runtime data (SQLite DB — never commit)
+public/api/data/*.sqlite*

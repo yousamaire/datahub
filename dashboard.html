@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — QUARRY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">Q</div>
+        <div>
+          <div class="brand-title">QUARRY</div>
+          <div class="brand-sub">Lead Portal</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="records" data-perm="view_records" type="button">
+          <span class="nav-icon">◫</span>
+          <span>Records</span>
+        </button>
+        <button class="nav-item hidden" data-view="users" data-perm="manage_users" type="button">
+          <span class="nav-icon">👥</span>
+          <span>User Management</span>
+        </button>
+        <button class="nav-item hidden" data-view="storage" data-perm="manage_settings" type="button">
+          <span class="nav-icon">⚙️</span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="user-avatar">U</div>
+          <div class="user-meta">
+            <div class="user-name" id="sidebar-username">Loading...</div>
+            <div class="user-role-row">
+              <span class="badge badge-dark" id="sidebar-role">user</span>
+              <span class="quota-mini" id="sidebar-quota"></span>
+            </div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-block" type="button">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Toggle menu">☰</button>
+          <div>
+            <h1 class="page-heading" id="page-heading">Lead Records</h1>
+            <p class="page-subheading" id="page-subheading">Search, filter, and export verified business records</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="access-pill hidden" id="access-pill">
+            <span class="pill-dot"></span>
+            <span id="access-pill-text"></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div id="global-toast" class="toast hidden" role="status"></div>
+
+        <!-- VIEW 1: SCRIPT RECORDS -->
+        <section id="view-records" class="view-section active">
+          <!-- LEAD DISCOVERY CARD -->
+          <div id="runner-panel" class="panel runner-panel hidden">
+            <div class="panel-header">
+              <div>
+                <h2>Lead Discovery</h2>
+                <p id="runner-desc">Search businesses by category and location.</p>
+              </div>
+            </div>
+
+            <form id="scrape-form" class="runner-form">
+              <div class="runner-cats">
+                <select id="scrape-industry" class="select-input" aria-label="Business industry">
+                  <option value="">All Industries</option>
+                </select>
+                <select id="scrape-niche" class="select-input" aria-label="Business sub-category">
+                  <option value="">Select sub-category…</option>
+                </select>
+              </div>
+              <div class="runner-inputs">
+                <input
+                  id="scrape-query"
+                  type="text"
+                  placeholder='Business type e.g. "roofing contractors", "marketing agency", "dental clinics"'
+                  required
+                />
+                <input
+                  id="scrape-city"
+                  type="text"
+                  placeholder='City / State / Country e.g. "Texas", "London", "Dubai"'
+                  aria-label="City or location"
+                />
+                <button id="scrape-submit-btn" type="submit" class="btn btn-primary">
+                  Search
+                </button>
+              </div>
+
+              <div class="runner-options">
+                <label class="checkbox-label">
+                  <input id="scrape-require-social" type="checkbox" />
+                  <span>Only keep businesses with at least 1 Social Profile (off = keep all)</span>
+                </label>
+                <label class="checkbox-label">
+                  <input id="scrape-require-contact" type="checkbox" />
+                  <span>Only keep businesses with Phone or Email (uncheck for maximum records)</span>
+                </label>
+              </div>
+            </form>
+
+            <div id="scrape-progress-box" class="progress-box hidden">
+              <div class="progress-meta">
+                <span id="scrape-status-text">Searching...</span>
+                <span id="scrape-percent-text" class="mono">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="scrape-progress-fill" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACCESS CAP BANNER -->
+          <div id="cap-banner" class="cap-banner hidden">
+            <div class="cap-banner-icon">🔒</div>
+            <div class="cap-banner-body">
+              <strong id="cap-banner-title">Account Record Limit</strong>
+              <p id="cap-banner-text"></p>
+            </div>
+          </div>
+
+          <!-- METRICS ROW -->
+          <div id="metrics-grid" class="metrics-grid hidden">
+            <div class="metric-card">
+              <span class="metric-label">Allowed Records</span>
+              <strong class="metric-value" id="metric-permitted">0</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">With Social Profiles</span>
+              <strong class="metric-value" id="metric-social">0</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">With Phone Numbers</span>
+              <strong class="metric-value" id="metric-phone">0</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">With Public Emails</span>
+              <strong class="metric-value" id="metric-email">0</strong>
+            </div>
+            <div class="metric-card accent-card">
+              <span class="metric-label">Total Records</span>
+              <strong class="metric-value" id="metric-stored">0</strong>
+            </div>
+          </div>
+
+          <!-- RECORDS TABLE PANEL -->
+          <div class="panel">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <input
+                  id="records-search"
+                  type="search"
+                  class="search-input"
+                  placeholder="Filter records by company, city, email, phone..."
+                />
+                <select id="records-batch-filter" class="select-input hidden" aria-label="Filter by search query">
+                  <option value="">All Searches</option>
+                </select>
+                <label class="chip-toggle">
+                  <input id="filter-social" type="checkbox" />
+                  <span>Has Social</span>
+                </label>
+                <label class="chip-toggle">
+                  <input id="filter-contact" type="checkbox" />
+                  <span>Has Phone/Email</span>
+                </label>
+              </div>
+
+              <div class="toolbar-actions">
+                <button id="export-csv-btn" class="btn btn-secondary hidden" type="button">
+                  Export CSV
+                </button>
+                <button id="clear-records-page-btn" class="btn btn-danger hidden" type="button">
+                  Clear Records
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="col-idx">#</th>
+                    <th>Business Name</th>
+                    <th>Location</th>
+                    <th>Website</th>
+                    <th>Phone</th>
+                    <th>Public Email</th>
+                    <th>Decision Maker</th>
+                    <th>Social Profiles</th>
+                    <th>Query</th>
+                  </tr>
+                </thead>
+                <tbody id="records-tbody">
+                  <tr>
+                    <td colspan="9" class="empty-cell">Loading records...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- PAGINATION BAR -->
+            <div class="pagination-bar" id="pagination-bar">
+              <div class="pagination-summary" id="pagination-summary">
+                Showing 0 of 0 records
+              </div>
+              <div class="pagination-controls" id="pagination-controls"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: USER MANAGEMENT -->
+        <section id="view-users" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Team &amp; User Access</h2>
+                <p>Add users by name and Google email, and control roles, permissions &amp; record limits.</p>
+              </div>
+              <div class="panel-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="export-users-json-btn" class="btn btn-secondary btn-sm" type="button">
+                  Export Users
+                </button>
+                <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                  Import Users
+                  <input id="import-users-json-input" type="file" accept=".json" class="hidden" />
+                </label>
+                <button id="open-create-user-btn" class="btn btn-primary" type="button">
+                  + Add User
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Email (OAuth)</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Record Limit</th>
+                    <th>Pagination</th>
+                    <th>Permissions</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody">
+                  <tr>
+                    <td colspan="8" class="empty-cell">Loading users...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: SETTINGS -->
+        <section id="view-storage" class="view-section">
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Google Sign-In &amp; Automation</h2>
+                  <p>Configure Google sign-in and the lead search runner.</p>
+                </div>
+              </div>
+
+              <form id="oauth-config-form" class="stack-form">
+                <div class="form-group">
+                  <label for="cfg-google-client-id">Google OAuth Client ID</label>
+                  <input
+                    id="cfg-google-client-id"
+                    type="text"
+                    placeholder="1234567890-abc...apps.googleusercontent.com"
+                  />
+                </div>
+                <div class="storage-actions">
+                  <button type="submit" class="btn btn-primary">Save Google OAuth</button>
+                </div>
+              </form>
+
+              <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
+
+              <form id="gh-config-form" class="stack-form">
+                <div class="form-group">
+                  <label for="cfg-gh-token">GitHub Access Token (for Lead Discovery search runner)</label>
+                  <input
+                    id="cfg-gh-token"
+                    type="password"
+                    placeholder="Paste personal access token"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="cfg-ingest-secret">Ingest Secret (for GitHub Actions — copy to repo secrets)</label>
+                  <div class="input-with-action">
+                    <input
+                      id="cfg-ingest-secret"
+                      type="text"
+                      readonly
+                      placeholder="Auto-generated"
+                    />
+                    <button id="cfg-copy-ingest" type="button" class="toggle-pw">Copy</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="cfg-api-url">Portal API URL (for GitHub secret PORTAL_API_URL)</label>
+                  <input
+                    id="cfg-api-url"
+                    type="text"
+                    readonly
+                    value=""
+                  />
+                </div>
+                <div class="storage-actions">
+                  <button type="submit" class="btn btn-secondary">Save Runner</button>
+                  <button id="cfg-clear-gh-btn" type="button" class="btn btn-secondary">Clear Token</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Records &amp; Storage</h2>
+                  <p>Manage stored records and view storage usage.</p>
+                </div>
+              </div>
+
+              <div class="storage-list" id="storage-stats-list" style="margin-bottom: 16px;">
+                <div class="storage-row">
+                  <span>Users</span>
+                  <strong id="stat-user-count">0</strong>
+                </div>
+                <div class="storage-row">
+                  <span>Records</span>
+                  <strong id="stat-record-count">0</strong>
+                </div>
+              </div>
+
+              <div class="storage-actions" style="margin-bottom: 18px;">
+                <label class="btn btn-secondary" style="cursor:pointer;">
+                  Import Records
+                  <input id="import-records-json-input" type="file" accept=".json" class="hidden" />
+                </label>
+                <button id="export-records-json-btn" class="btn btn-secondary" type="button">
+                  Export Records
+                </button>
+                <button id="clear-records-btn" class="btn btn-danger" type="button">
+                  Clear Records
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- CREATE / EDIT USER MODAL -->
+  <div id="user-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="user-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="user-modal-title">Add User</h3>
+        <button id="close-user-modal" class="icon-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+
+      <div id="user-modal-alert" class="alert hidden"></div>
+
+      <form id="user-modal-form" class="stack-form">
+        <input type="hidden" id="um-mode" value="create" />
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="um-fullname">Full Name</label>
+            <input id="um-fullname" type="text" required placeholder="Alex Morgan" />
+          </div>
+          <div class="form-group">
+            <label for="um-email">Google Email (for sign-in)</label>
+            <input id="um-email" type="email" required placeholder="alex@gmail.com" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="um-role">Role</label>
+            <select id="um-role">
+              <option value="user">User</option>
+              <option value="manager">Manager</option>
+              <option value="viewer">Viewer</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="um-status">Account Status</label>
+            <select id="um-status">
+              <option value="active">Active</option>
+              <option value="disabled">Disabled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quota-config-box">
+          <div class="quota-config-title">Feature Permissions</div>
+          <div class="perm-grid">
+            <label class="perm-item">
+              <input id="perm-view-records" type="checkbox" checked />
+              <span>Records View</span>
+            </label>
+            <label class="perm-item">
+              <input id="perm-run-scraper" type="checkbox" />
+              <span>Lead Discovery Search</span>
+            </label>
+            <label class="perm-item">
+              <input id="perm-export-csv" type="checkbox" checked />
+              <span>Export CSV</span>
+            </label>
+            <label class="perm-item">
+              <input id="perm-show-metrics" type="checkbox" checked />
+              <span>Summary Metrics</span>
+            </label>
+            <label class="perm-item">
+              <input id="perm-show-access-pill" type="checkbox" />
+              <span>Access Quota Badge</span>
+            </label>
+            <label class="perm-item">
+              <input id="perm-manage-users" type="checkbox" />
+              <span>Sidebar: User Management</span>
+            </label>
+            <label class="perm-item">
+              <input id="perm-manage-settings" type="checkbox" />
+              <span>Sidebar: Settings</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="quota-config-box">
+          <div class="quota-config-title">Record &amp; Pagination Limits</div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="um-max-records">Max Records Allowed (blank = Unlimited)</label>
+              <input id="um-max-records" type="number" min="1" placeholder="e.g. 50" />
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-limit="50">50</button>
+                <button type="button" class="preset-btn" data-limit="100">100</button>
+                <button type="button" class="preset-btn" data-limit="250">250</button>
+                <button type="button" class="preset-btn" data-limit="">Unlimited</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="um-per-page">Records Per Page</label>
+              <input id="um-per-page" type="number" min="10" max="200" value="50" />
+            </div>
+          </div>
+
+          <label class="switch-row">
+            <input id="um-can-paginate" type="checkbox" />
+            <span>
+              <strong>Allow Pagination</strong>
+              <small>When disabled, user stays locked to Page 1.</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button id="cancel-user-modal" type="button" class="btn btn-secondary">Cancel</button>
+          <button id="save-user-modal" type="submit" class="btn btn-primary">Save User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>

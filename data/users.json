@@ -1,0 +1,92 @@
+{
+  "users": {
+    "yousamaire": {
+      "username": "yousamaire",
+      "full_name": "yousa",
+      "email": "yousamaire@gmail.com",
+      "role": "admin",
+      "status": "active",
+      "auth_provider": "google",
+      "permissions": {
+        "view_records": true,
+        "run_scraper": true,
+        "export_csv": true,
+        "show_metrics": true,
+        "show_access_pill": true,
+        "manage_users": true,
+        "manage_settings": true
+      },
+      "max_records": null,
+      "can_paginate": true,
+      "per_page": 50,
+      "created_at": "2026-12-15T06:50:17.990Z",
+      "updated_at": "2026-12-15T10:22:58.401Z"
+    },
+    "hussainosama244": {
+      "username": "hussainosama244",
+      "full_name": "Osama",
+      "email": "hussainosama244@gmail.com",
+      "role": "admin",
+      "status": "active",
+      "auth_provider": "google",
+      "permissions": {
+        "view_records": true,
+        "run_scraper": true,
+        "export_csv": true,
+        "show_metrics": true,
+        "show_access_pill": true,
+        "manage_users": true,
+        "manage_settings": true
+      },
+      "max_records": null,
+      "can_paginate": true,
+      "per_page": 50,
+      "created_at": "2026-12-15T10:06:54.175Z",
+      "updated_at": "2026-12-15T10:06:54.175Z"
+    },
+    "umairsb84": {
+      "username": "umairsb84",
+      "full_name": "Umair",
+      "email": "umairsb84@gmail.com",
+      "role": "admin",
+      "status": "active",
+      "auth_provider": "google",
+      "permissions": {
+        "view_records": true,
+        "run_scraper": true,
+        "export_csv": true,
+        "show_metrics": true,
+        "show_access_pill": true,
+        "manage_users": true,
+        "manage_settings": true
+      },
+      "max_records": null,
+      "can_paginate": true,
+      "per_page": 50,
+      "created_at": "2026-12-15T10:23:37.391Z",
+      "updated_at": "2026-12-15T10:23:37.391Z"
+    },
+    "codexarsb": {
+      "username": "codexarsb",
+      "full_name": "test",
+      "email": "codexarsb@gmail.com",
+      "role": "user",
+      "status": "active",
+      "auth_provider": "google",
+      "permissions": {
+        "view_records": true,
+        "run_scraper": true,
+        "export_csv": true,
+        "show_metrics": true,
+        "show_access_pill": false,
+        "manage_users": true,
+        "manage_settings": true
+      },
+      "max_records": 50,
+      "can_paginate": true,
+      "per_page": 50,
+      "created_at": "2026-12-16T06:56:45.827Z",
+      "updated_at": "2026-12-16T07:02:07.395Z"
+    }
+  }
+}
