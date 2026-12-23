@@ -17,6 +17,7 @@ Pipeline (ported from the Data-hub intelligence engine):
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import os
 import re
@@ -54,6 +55,14 @@ def normalize_location(location: str) -> str | None:
     loc = (location or "").strip().strip(",")
     if not loc or USA_PATTERN.match(loc):
         return None
+    # Fuzzy-match single-word state typos ("rexas" -> "texas") so state-level
+    # discovery still fires instead of falling back to a bogus city lookup.
+    if re.fullmatch(r"[A-Za-z]{2,20}", loc):
+        low = loc.lower()
+        if low not in STATE_HUBS and low.upper() not in STATE_CODES:
+            close = difflib.get_close_matches(low, list(STATE_HUBS.keys()), n=1, cutoff=0.78)
+            if close:
+                loc = close[0]
     # "Austin TX" -> "Austin, TX" so the state code is picked up.
     m = re.match(r"^(.*?)[\s,]+([A-Za-z]{2})$", loc)
     if m and m.group(2).upper() in STATE_CODES and "," not in loc:
