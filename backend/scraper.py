@@ -228,7 +228,8 @@ def run_quarry_scrape(
     all_records.sort(key=lambda r: -(r.get("Confidence Score") or 0))
 
     final_records: list[dict] = []
-    cap = max_leads if (max_leads and max_leads > 0) else 0
+    # 0 = "no user limit" but keep the batch ingestible (PHP/SQLite safe size).
+    cap = max_leads if (max_leads and max_leads > 0) else 5000
     for rec in all_records:
         item = to_portal_record(rec)
         if require_social and not item["Has Social"]:
